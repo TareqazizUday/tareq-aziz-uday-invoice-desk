@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Intake Queue — Invoice Desk</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+    <nav class="site-nav" aria-label="Primary">
+    <a class="nav-brand" href="/">
+      <span class="brand-mark" aria-hidden="true">ID</span>
+      <span class="brand-text">
+        <strong>Invoice Desk</strong>
+        <span>サンプル商事</span>
+      </span>
+    </a>
+    <div class="nav-end">
+      <ul class="nav-links" id="navLinks">
+        <li><a href="/" data-nav="/">Home</a></li>
+        <li><a href="/#how-it-works">How it works</a></li>
+        <li><a href="/app" data-nav="/app">Intake queue</a></li>
+        <li class="nav-mobile-meta">
+          <div class="nav-status" data-nav-status aria-live="polite">
+            <span class="dot" aria-hidden="true"></span>
+            <span class="label">Checking API…</span>
+          </div>
+          <a class="btn primary nav-cta" href="/app">Open queue</a>
+        </li>
+      </ul>
+      <div class="nav-actions">
+        <div class="nav-status" data-nav-status aria-live="polite">
+          <span class="dot" aria-hidden="true"></span>
+          <span class="label">Checking API…</span>
+        </div>
+        <a class="btn primary nav-cta" href="/app">Open queue</a>
+        <button type="button" class="nav-toggle" id="navToggle" aria-label="Open menu" aria-controls="navLinks" aria-expanded="false">
+          <span class="nav-toggle-bars" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="app-main">
+    <div class="app-hero">
+      <div class="app-hero-copy">
+        <p class="app-kicker">Operations</p>
+        <h1>Intake queue</h1>
+        <p class="meta" id="systemMeta">Loading system status…</p>
+      </div>
+      <div class="toolbar-actions">
+        <button id="btnProcess" class="primary" type="button" onclick="processSamples()">Process 12 Sample Invoices</button>
+        <label class="file-label">
+          Upload Invoice
+          <input type="file" id="uploadInput" accept=".pdf,.jpg,.jpeg,.png" onchange="uploadSingle(event)" />
+        </label>
+        <button class="danger" type="button" onclick="resetAll()">Reset All</button>
+      </div>
+    </div>
+
+    <div id="configBanner" class="banner"></div>
+
+    <div id="analysisOverlay" class="analysis-overlay" hidden aria-live="polite">
+      <div class="analysis-card" role="dialog" aria-modal="true" aria-labelledby="analysisTitle">
+        <div class="analysis-head">
+          <p class="analysis-kicker" id="analysisKicker">Invoice analysis</p>
+          <h2 id="analysisTitle">Preparing…</h2>
+          <p class="analysis-file" id="analysisFile"></p>
+        </div>
+        <div class="analysis-meter" id="analysisMeter">
+          <div class="analysis-ring-wrap" aria-hidden="true">
+            <svg class="analysis-ring" viewBox="0 0 120 120">
+              <circle class="analysis-ring-track" cx="60" cy="60" r="52" />
+              <circle class="analysis-ring-fill" id="analysisRingFill" cx="60" cy="60" r="52" />
+            </svg>
+            <strong class="analysis-ring-pct" id="analysisPct">0%</strong>
+          </div>
+          <p class="analysis-stage" id="analysisStage">Starting</p>
+        </div>
+        <div class="analysis-result" id="analysisResult" hidden></div>
+        <div class="analysis-actions" id="analysisActions" hidden>
+          <button type="button" class="ghost" id="analysisCloseBtn">Back to queue</button>
+        </div>
+      </div>
+    </div>
+
+    <section class="metric-strip" aria-label="Queue KPIs">
+      <div class="metric">
+        <span class="metric-label">Processed</span>
+        <strong class="metric-value" id="kpiTotal">0</strong>
+        <span class="metric-sub" id="kpiRegistered">0 registered in accounting</span>
+      </div>
+      <div class="metric">
+        <span class="metric-label">Auto-Registered</span>
+        <strong class="metric-value" id="kpiAuto">0</strong>
+        <span class="metric-sub">Passed all checks</span>
+      </div>
+      <div class="metric">
+        <span class="metric-label">Needs Review</span>
+        <strong class="metric-value" id="kpiReview">0</strong>
+        <span class="metric-sub">Risk or mismatch</span>
+      </div>
+      <div class="metric">
+        <span class="metric-label">Duplicates</span>
+        <strong class="metric-value" id="kpiDup">0</strong>
+        <span class="metric-sub">Blocked before post</span>
+      </div>
+      <div class="metric">
+        <span class="metric-label">Rejected</span>
+        <strong class="metric-value" id="kpiRejected">0</strong>
+        <span class="metric-sub">Held by reviewer</span>
+      </div>
+    </section>
+
+    <section class="dash-analytics" aria-label="Intake analytics">
+      <article class="chart-panel">
+        <header class="chart-head">
+          <div>
+            <h2>Status mix</h2>
+            <p>Share of outcomes across processed invoices</p>
+          </div>
+          <span class="chart-meta" id="statusMixMeta">No data</span>
+        </header>
+        <div class="donut-wrap">
+          <div id="statusDonut" class="donut-chart" aria-hidden="true"></div>
+          <ul class="chart-legend" id="statusLegend"></ul>
+        </div>
+      </article>
+
+      <article class="chart-panel">
+        <header class="chart-head">
+          <div>
+            <h2>Volume by status</h2>
+            <p>Count of invoices in each routing bucket</p>
+          </div>
+          <span class="chart-meta" id="statusVolMeta">No data</span>
+        </header>
+        <div id="statusBars" class="bar-chart" role="img" aria-label="Status volume bars"></div>
+      </article>
+
+      <article class="chart-panel ops-panel">
+        <header class="chart-head">
+          <div>
+            <h2>Processing economics</h2>
+            <p>LLM inference estimate · verification is local</p>
+          </div>
+          <span class="chart-meta">Estimate</span>
+        </header>
+        <div class="ops-metrics">
+          <div class="ops-metric">
+            <span class="ops-label">Est. extraction cost</span>
+            <strong id="kpiCost">$0.00</strong>
+          </div>
+          <div class="ops-metric">
+            <span class="ops-label">Avg latency</span>
+            <strong id="kpiLatency">—</strong>
+          </div>
+          <div class="ops-metric">
+            <span class="ops-label">Cost / invoice</span>
+            <strong id="kpiCostEach">—</strong>
+          </div>
+        </div>
+        <div class="auto-rate">
+          <div class="auto-rate-top">
+            <span>Straight-through rate</span>
+            <strong id="kpiAutoRate">0%</strong>
+          </div>
+          <div class="auto-rate-track" aria-hidden="true">
+            <div class="auto-rate-fill" id="kpiAutoRateFill"></div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <div class="queue-panel">
+      <div class="queue-header">
+        <div>
+          <h2>Invoice intake</h2>
+          <p class="queue-sub" id="queueCount">0 invoices</p>
+        </div>
+        <div class="filters">
+          <button type="button" class="filter-btn active" onclick="setFilter('ALL', this)">All</button>
+          <button type="button" class="filter-btn" onclick="setFilter('NEEDS_REVIEW', this)">Needs Review</button>
+          <button type="button" class="filter-btn" onclick="setFilter('AUTO_REGISTERED', this)">Auto-Registered</button>
+          <button type="button" class="filter-btn" onclick="setFilter('DUPLICATE_BLOCKED', this)">Duplicates</button>
+        </div>
+      </div>
+      <div id="tableWrap"></div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-brand-row">
+          <span class="brand-mark" aria-hidden="true">ID</span>
+          <strong>Invoice Desk</strong>
+        </div>
+        <p class="footer-copy">Verified supplier invoice intake for サンプル商事 accounting operations.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Product</h4>
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/app">Intake queue</a></li>
+          <li><a href="/#how-it-works">How it works</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Workspace</h4>
+        <ul>
+          <li><a href="/app">Human review</a></li>
+          <li><span class="footer-meta">Connected to accounting system</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bar">
+      <span>© <span id="footerYear"></span> Invoice Desk</span>
+      <span>Human review workspace</span>
+    </div>
+  </footer>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/shell.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>

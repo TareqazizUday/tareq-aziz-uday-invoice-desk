@@ -1,0 +1,148 @@
+{
+  "generated_at": "2026-12-12T17:29:54Z",
+  "processed": 12,
+  "total_estimated_cost_usd": 0.16634,
+  "avg_latency_ms": 4389,
+  "results": [
+    {
+      "filename": "invoice_01.pdf",
+      "status": "AUTO_REGISTERED",
+      "partner_code": "P-1001",
+      "invoice_number": "YM-2026-0107",
+      "total_amount": 334400,
+      "accounting_id": "ACC-0001",
+      "routing_reasons": [],
+      "estimated_cost_usd": 0.01166,
+      "latency_ms": 4287
+    },
+    {
+      "filename": "invoice_02.pdf",
+      "status": "AUTO_REGISTERED",
+      "partner_code": "P-1004",
+      "invoice_number": "OSK-26-0112",
+      "total_amount": 1560988,
+      "accounting_id": "ACC-0002",
+      "routing_reasons": [],
+      "estimated_cost_usd": 0.025572,
+      "latency_ms": 6296
+    },
+    {
+      "filename": "invoice_03.pdf",
+      "status": "AUTO_REGISTERED",
+      "partner_code": "P-1003",
+      "invoice_number": "TF-2026-0115",
+      "total_amount": 125357,
+      "accounting_id": "ACC-0003",
+      "routing_reasons": [],
+      "estimated_cost_usd": 0.01223,
+      "latency_ms": 3795
+    },
+    {
+      "filename": "invoice_04.jpg",
+      "status": "AUTO_REGISTERED",
+      "partner_code": "P-1002",
+      "invoice_number": "SATO-260118",
+      "total_amount": 240900,
+      "accounting_id": "ACC-0004",
+      "routing_reasons": [],
+      "estimated_cost_usd": 0.010525,
+      "latency_ms": 3901
+    },
+    {
+      "filename": "invoice_05.jpg",
+      "status": "AUTO_REGISTERED",
+      "partner_code": "P-1005",
+      "invoice_number": "MIT-2026-011",
+      "total_amount": 436700,
+      "accounting_id": "ACC-0005",
+      "routing_reasons": [],
+      "estimated_cost_usd": 0.010995,
+      "latency_ms": 4226
+    },
+    {
+      "filename": "invoice_06.jpg",
+      "status": "AUTO_REGISTERED",
+      "partner_code": "P-1001",
+      "invoice_number": "YM-2026-0122",
+      "total_amount": 102300,
+      "accounting_id": "ACC-0006",
+      "routing_reasons": [],
+      "estimated_cost_usd": 0.010425,
+      "latency_ms": 2982
+    },
+    {
+      "filename": "invoice_07.jpg",
+      "status": "DUPLICATE_BLOCKED",
+      "partner_code": "P-1001",
+      "invoice_number": "YM-2026-0107",
+      "total_amount": 334400,
+      "accounting_id": null,
+      "routing_reasons": [
+        "Duplicate of registered invoice ACC-0001"
+      ],
+      "estimated_cost_usd": 0.010915,
+      "latency_ms": 2674
+    },
+    {
+      "filename": "invoice_08.jpg",
+      "status": "NEEDS_REVIEW",
+      "partner_code": "P-1003",
+      "invoice_number": "TF-2026-0125",
+      "total_amount": 118936,
+      "accounting_id": null,
+      "routing_reasons": [
+        "Handwritten modification to bank transfer account detected (payment-fraud / BEC risk)"
+      ],
+      "estimated_cost_usd": 0.021193,
+      "latency_ms": 5906
+    },
+    {
+      "filename": "invoice_09.pdf",
+      "status": "DUPLICATE_BLOCKED",
+      "partner_code": "P-1004",
+      "invoice_number": "OSK-26-0128",
+      "total_amount": 147496,
+      "accounting_id": null,
+      "routing_reasons": [
+        "Duplicate of registered invoice ACC-0007"
+      ],
+      "estimated_cost_usd": 0.02093,
+      "latency_ms": 7906
+    },
+    {
+      "filename": "invoice_10.jpg",
+      "status": "NEEDS_REVIEW",
+      "partner_code": null,
+      "invoice_number": "SSL-2026-0203",
+      "total_amount": 214280,
+      "accounting_id": null,
+      "routing_reasons": [
+        "Unregistered supplier — requires partner master registration"
+      ],
+      "estimated_cost_usd": 0.010535,
+      "latency_ms": 3537
+    },
+    {
+      "filename": "invoice_11.jpg",
+      "status": "AUTO_REGISTERED",
+      "partner_code": "P-1002",
+      "invoice_number": "SATO-260205",
+      "total_amount": 125070,
+      "accounting_id": "ACC-0008",
+      "routing_reasons": [],
+      "estimated_cost_usd": 0.010455,
+      "latency_ms": 3050
+    },
+    {
+      "filename": "invoice_12.jpg",
+      "status": "AUTO_REGISTERED",
+      "partner_code": "P-1005",
+      "invoice_number": "MIT-2026-014",
+      "total_amount": 594000,
+      "accounting_id": "ACC-0009",
+      "routing_reasons": [],
+      "estimated_cost_usd": 0.010905,
+      "latency_ms": 4110
+    }
+  ]
+}

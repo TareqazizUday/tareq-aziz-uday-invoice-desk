@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+
+# Backend runtime artifacts (DB, uploads, rendered previews)
+backend/data/*
+!backend/data/.gitkeep
+*.db
+*.db-journal

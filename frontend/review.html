@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Review Invoice — Invoice Desk</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body class="review-body">
+    <nav class="site-nav" aria-label="Primary">
+    <a class="nav-brand" href="/">
+      <span class="brand-mark" aria-hidden="true">ID</span>
+      <span class="brand-text">
+        <strong>Invoice Desk</strong>
+        <span>サンプル商事</span>
+      </span>
+    </a>
+    <div class="nav-end">
+      <ul class="nav-links" id="navLinks">
+        <li><a href="/" data-nav="/">Home</a></li>
+        <li><a href="/#how-it-works">How it works</a></li>
+        <li><a href="/app" data-nav="/app">Intake queue</a></li>
+        <li class="nav-mobile-meta">
+          <div class="nav-status" data-nav-status aria-live="polite">
+            <span class="dot" aria-hidden="true"></span>
+            <span class="label">Checking API…</span>
+          </div>
+          <a class="btn primary nav-cta" href="/app">Open queue</a>
+        </li>
+      </ul>
+      <div class="nav-actions">
+        <div class="nav-status" data-nav-status aria-live="polite">
+          <span class="dot" aria-hidden="true"></span>
+          <span class="label">Checking API…</span>
+        </div>
+        <a class="btn primary nav-cta" href="/app">Open queue</a>
+        <button type="button" class="nav-toggle" id="navToggle" aria-label="Open menu" aria-controls="navLinks" aria-expanded="false">
+          <span class="nav-toggle-bars" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <header class="review-topbar">
+    <div class="review-topbar-main">
+      <div class="review-heading">
+        <div class="modal-title-row">
+          <h1 id="reviewTitle">Invoice</h1>
+          <span id="reviewBadge"></span>
+        </div>
+        <p class="modal-sub" id="reviewSub">Loading invoice…</p>
+      </div>
+    </div>
+    <div class="review-topbar-end">
+      <label class="file-label review-upload" id="reviewUploadLabel">
+        Upload Invoice
+        <input type="file" id="reviewUploadInput" accept=".pdf,.jpg,.jpeg,.png" />
+      </label>
+      <div class="review-topbar-actions" id="reviewActions">
+        <button id="btnReject" class="danger" type="button" disabled>Reject / Hold</button>
+        <button id="btnApprove" class="primary" type="button" disabled>Approve &amp; Register</button>
+      </div>
+    </div>
+  </header>
+
+  <div id="reviewBanner" class="banner review-banner"></div>
+
+  <div id="analysisOverlay" class="analysis-overlay" hidden aria-live="polite">
+    <div class="analysis-card" role="dialog" aria-modal="true" aria-labelledby="analysisTitle">
+      <div class="analysis-head">
+        <p class="analysis-kicker" id="analysisKicker">Invoice analysis</p>
+        <h2 id="analysisTitle">Preparing…</h2>
+        <p class="analysis-file" id="analysisFile"></p>
+      </div>
+      <div class="analysis-meter" id="analysisMeter">
+        <div class="analysis-ring-wrap" aria-hidden="true">
+          <svg class="analysis-ring" viewBox="0 0 120 120">
+            <circle class="analysis-ring-track" cx="60" cy="60" r="52" />
+            <circle class="analysis-ring-fill" id="analysisRingFill" cx="60" cy="60" r="52" />
+          </svg>
+          <strong class="analysis-ring-pct" id="analysisPct">0%</strong>
+        </div>
+        <p class="analysis-stage" id="analysisStage">Starting</p>
+      </div>
+      <div class="analysis-result" id="analysisResult" hidden></div>
+      <div class="analysis-actions" id="analysisActions" hidden>
+        <button type="button" class="ghost" id="analysisCloseBtn">Dismiss</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="review-workspace" id="reviewWorkspace">
+    <div class="review-main-row">
+      <section class="preview-pane" id="previewPane" aria-label="Original document"></section>
+      <section class="detail-pane" id="editPane" aria-label="Editable posting details">
+        <p class="preview-empty" style="color:var(--muted)">Loading…</p>
+      </section>
+    </div>
+    <section class="checks-pane detail-pane" id="checksPane" aria-label="Verification checks"></section>
+  </main>
+
+  <footer class="site-footer review-footer-slim">
+    <div class="footer-bar" style="margin-top:0;border-top:none;padding-top:0;">
+      <span id="footerInfo">Status</span>
+      <span>© <span id="footerYear"></span> Invoice Desk</span>
+    </div>
+  </footer>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/shell.js"></script>
+  <script src="/js/review.js"></script>
+</body>
+</html>

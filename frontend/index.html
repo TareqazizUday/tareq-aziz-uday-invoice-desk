@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Invoice Desk — Supplier Invoice Intake</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+    <nav class="site-nav" aria-label="Primary">
+    <a class="nav-brand" href="/">
+      <span class="brand-mark" aria-hidden="true">ID</span>
+      <span class="brand-text">
+        <strong>Invoice Desk</strong>
+        <span>サンプル商事</span>
+      </span>
+    </a>
+    <div class="nav-end">
+      <ul class="nav-links" id="navLinks">
+        <li><a href="/" data-nav="/">Home</a></li>
+        <li><a href="/#how-it-works">How it works</a></li>
+        <li><a href="/app" data-nav="/app">Intake queue</a></li>
+        <li class="nav-mobile-meta">
+          <div class="nav-status" data-nav-status aria-live="polite">
+            <span class="dot" aria-hidden="true"></span>
+            <span class="label">Checking API…</span>
+          </div>
+          <a class="btn primary nav-cta" href="/app">Open queue</a>
+        </li>
+      </ul>
+      <div class="nav-actions">
+        <div class="nav-status" data-nav-status aria-live="polite">
+          <span class="dot" aria-hidden="true"></span>
+          <span class="label">Checking API…</span>
+        </div>
+        <a class="btn primary nav-cta" href="/app">Open queue</a>
+        <button type="button" class="nav-toggle" id="navToggle" aria-label="Open menu" aria-controls="navLinks" aria-expanded="false">
+          <span class="nav-toggle-bars" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <section class="hero" aria-label="Introduction">
+      <div class="hero-copy">
+        <p class="hero-eyebrow"><span class="mark" aria-hidden="true">✓</span> Deterministic verification first</p>
+        <p class="hero-brand">Invoice Desk</p>
+        <h1 class="hero-headline">Supplier invoices, verified before they post.</h1>
+        <p class="hero-support">
+          Incoming supplier invoices are checked for partner match, tax, duplicates, and risk—then clean invoices are registered, and exceptions wait for human review.
+        </p>
+        <div class="hero-cta">
+          <a class="btn primary" href="/app">Open intake queue</a>
+          <a class="btn ghost" href="#how-it-works">How it works</a>
+        </div>
+        <p class="hero-note">Built for サンプル商事 accounting operations</p>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="invoice-stage">
+          <div class="invoice-shadow"></div>
+          <div class="invoice-sheet mid"></div>
+          <div class="invoice-sheet back"></div>
+          <div class="invoice-sheet">
+            <div class="inv-top">
+              <div>
+                <p class="inv-title">請求書</p>
+                <p class="inv-sub">QUALIFIED INVOICE</p>
+              </div>
+              <div class="inv-stamp">受領<br />経理</div>
+            </div>
+            <dl class="inv-meta">
+              <div>
+                <dt>Supplier</dt>
+                <dd>山田製作所</dd>
+              </div>
+              <div>
+                <dt>Invoice No.</dt>
+                <dd>YM-2026-0107</dd>
+              </div>
+              <div>
+                <dt>Issue date</dt>
+                <dd>2026-01-07</dd>
+              </div>
+              <div>
+                <dt>Partner</dt>
+                <dd>P001 matched</dd>
+              </div>
+            </dl>
+            <table class="inv-lines">
+              <thead>
+                <tr><th>Description</th><th>Amt</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>精密部品 A-100</td><td>¥150,000</td></tr>
+                <tr><td>精密部品 B-220</td><td>¥136,000</td></tr>
+                <tr><td>梱包・輸送費</td><td>¥18,000</td></tr>
+              </tbody>
+            </table>
+            <div class="inv-total">
+              <span>合計</span>
+              <strong>¥334,400</strong>
+            </div>
+            <div class="inv-check">7 checks passed · Auto-register ready</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section workflow" id="how-it-works">
+      <div class="section-inner workflow-inner">
+        <header class="workflow-head">
+          <h2 class="section-title">How it works</h2>
+          <p class="section-lead">Ingest, verify, then post—straight-through when safe, human review when it is not.</p>
+        </header>
+
+        <div class="feature-cards">
+          <article class="feature-card is-teal">
+            <div class="feature-copy">
+              <span class="feature-tag">Ingest</span>
+              <h3>Capture every invoice</h3>
+              <p>PDFs and office scans become clear page previews—ready for extraction and side-by-side review.</p>
+            </div>
+            <div class="feature-visual" aria-hidden="true">
+              <div class="feature-float">
+                <span class="feature-float-ico" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 3h7l5 5v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg>
+                </span>
+                <div class="feature-float-copy">
+                  <b>Preview ready</b>
+                  <span>Normalized page</span>
+                </div>
+              </div>
+              <div class="feature-app">
+                <div class="feature-app-top"><span>Preview</span><span>1 page</span></div>
+                <div class="feature-row"><span>invoice_01.pdf</span><em class="is-go">Ready</em></div>
+                <div class="feature-row"><span>Text layer</span><em>Detected</em></div>
+                <div class="feature-row"><span>Scan normalize</span><em class="is-wait">Done</em></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="feature-card is-ink">
+            <div class="feature-copy">
+              <span class="feature-tag">Verify</span>
+              <h3>Prove before you post</h3>
+              <p>Partner, dates, tax, and totals are checked in code—never trusted on extraction alone.</p>
+            </div>
+            <div class="feature-visual" aria-hidden="true">
+              <div class="feature-float">
+                <span class="feature-float-ico" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                </span>
+                <div class="feature-float-copy">
+                  <b>7 checks passed</b>
+                  <span>Rules enforced</span>
+                </div>
+              </div>
+              <div class="feature-app">
+                <div class="feature-app-top"><span>Verifier</span><span>Live</span></div>
+                <div class="feature-row"><span>Partner match</span><em class="is-go">Pass</em></div>
+                <div class="feature-row"><span>Floor tax</span><em class="is-go">Pass</em></div>
+                <div class="feature-row"><span>Duplicate guard</span><em class="is-wait">Clear</em></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="feature-card is-mist">
+            <div class="feature-copy">
+              <span class="feature-tag">Route</span>
+              <h3>Register or review</h3>
+              <p>Clean invoices hit the accounting API. Exceptions open beside the original for approve, hold, or reject.</p>
+            </div>
+            <div class="feature-visual" aria-hidden="true">
+              <div class="feature-float feature-float-on-light">
+                <span class="feature-float-ico" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
+                </span>
+                <div class="feature-float-copy">
+                  <b>Route decided</b>
+                  <span>Queue updated</span>
+                </div>
+              </div>
+              <div class="feature-app feature-app-light">
+                <div class="feature-app-top"><span>Outcome</span><span>Now</span></div>
+                <div class="feature-row"><span>Auto-registered</span><em class="is-go">Posted</em></div>
+                <div class="feature-row"><span>Needs review</span><em class="is-wait">Hold</em></div>
+                <div class="feature-row"><span>Duplicate</span><em class="is-stop">Blocked</em></div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="workflow-foot">
+          <p>Start with the sample set, or upload a supplier invoice.</p>
+          <a class="btn primary" href="/app">Open intake queue</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section exceptions" id="exceptions">
+      <div class="section-inner exceptions-inner">
+        <div class="exceptions-layout">
+          <header class="exceptions-head">
+            <p class="section-label">Controls</p>
+            <h2 class="section-title">Built for exceptions</h2>
+            <p class="section-lead">Month-end risk is rarely “can’t read the total.” It’s the odd invoice that needs a person.</p>
+            <a class="btn ghost exceptions-cta" href="/app">Review the queue</a>
+          </header>
+
+          <ul class="exception-list">
+            <li>
+              <span class="exception-ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.3 4.3 2.6 18a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L13.7 4.3a2 2 0 0 0-3.4 0z"/></svg>
+              </span>
+              <div class="exception-copy">
+                <strong>Duplicates blocked</strong>
+                <span>Same partner + invoice number never posts twice—stopped before accounting.</span>
+              </div>
+              <em class="exception-badge is-stop">Blocked</em>
+            </li>
+            <li>
+              <span class="exception-ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+              </span>
+              <div class="exception-copy">
+                <strong>Handwriting &amp; bank changes</strong>
+                <span>Altered transfer details force review even when the math still balances.</span>
+              </div>
+              <em class="exception-badge is-wait">Review</em>
+            </li>
+            <li>
+              <span class="exception-ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              </span>
+              <div class="exception-copy">
+                <strong>Unregistered suppliers</strong>
+                <span>Unknown vendors stay queued until master data exists—no silent fuzzy matches.</span>
+              </div>
+              <em class="exception-badge is-hold">Hold</em>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-brand-row">
+          <span class="brand-mark" aria-hidden="true">ID</span>
+          <strong>Invoice Desk</strong>
+        </div>
+        <p class="footer-copy">Verified supplier invoice intake for サンプル商事 accounting operations.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Product</h4>
+        <ul>
+          <li><a href="/app">Intake queue</a></li>
+          <li><a href="/#how-it-works">How it works</a></li>
+          <li><a href="/#exceptions">Exceptions</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Workspace</h4>
+        <ul>
+          <li><a href="/app">Human review</a></li>
+          <li><span class="footer-meta">Connected to accounting system</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bar">
+      <span>© <span id="footerYear"></span> Invoice Desk</span>
+      <span>サンプル商事</span>
+    </div>
+  </footer>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/shell.js"></script>
+</body>
+</html>
